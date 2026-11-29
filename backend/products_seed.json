@@ -1371,5 +1371,22 @@
     "availability": "In Stock",
     "set_includes": "1 Double-Layer Moissanite Necklace with Pendant + 1 Pair of Matching Drop Earrings",
     "created_at": "2026-11-17T11:30:00.000000"
+  },
+  {
+    "product_id": "prod_81789fb7b093",
+    "name": "Gajraaj – Royal Heritage Elephant Necklace Set",
+    "description": "The Gajraaj Royal Heritage Elephant Necklace Set is a Sabyasachi-inspired statement in antique gold-tone, alive with regal elephant (gajraaj) motifs, floral patterns and multicoloured kundan-style stones in green, pink, purple, yellow and orange. The bold collar silhouette makes a dramatic focal point, finished with matching elephant-drop earrings. A show-stopping choice for weddings, receptions, sangeet evenings and festive celebrations.",
+    "price": 303800,
+    "currency": "INR",
+    "images": [
+      "/images/gajraaj-royal-heritage-elephant-necklace-set-model-1.webp",
+      "/images/gajraaj-royal-heritage-elephant-necklace-set-model-2.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Heritage Statement Necklace Set",
+    "materials": "Jewellery alloy base with antique gold-tone finish, Multicoloured kundan-style decorative stones (green, pink, purple, yellow, orange), Elephant (gajraaj) motifs, Floral and geometric stone patterns",
+    "availability": "In Stock",
+    "set_includes": "1 Multicolour Heritage Statement Necklace with Elephant Motifs + 1 Pair of Matching Elephant Drop Statement Earrings (3 pieces)",
+    "created_at": "2026-11-29T12:00:00.000000"
   }
 ]
