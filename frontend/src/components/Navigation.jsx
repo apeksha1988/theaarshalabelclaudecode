@@ -94,11 +94,19 @@ export default function Navigation() {
             </div>
 
             <Link
+              to="/testimonials"
+              className="text-sm font-medium tracking-wide uppercase hover:text-[#7A1F3D] transition-colors"
+              data-testid="nav-testimonials"
+            >
+              Testimonials
+            </Link>
+
+            <Link
               to="/b2b"
               className="text-sm font-medium tracking-wide uppercase hover:text-[#7A1F3D] transition-colors"
               data-testid="nav-b2b"
             >
-              Wholesale
+              Bulk Purchase
             </Link>
 
             {user ? (
@@ -199,7 +207,8 @@ export default function Navigation() {
               <Link to="/shop?type=bracelet" onClick={() => setMobileMenuOpen(false)} className="block pl-4 text-sm tracking-wide uppercase text-[#666666] hover:text-[#7A1F3D] transition-colors">Bracelets</Link>
               <Link to="/shop?type=hathphool" onClick={() => setMobileMenuOpen(false)} className="block pl-4 text-sm tracking-wide uppercase text-[#666666] hover:text-[#7A1F3D] transition-colors">Hathphool</Link>
             </div>
-            <Link to="/b2b" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide uppercase hover:text-[#7A1F3D] transition-colors" data-testid="nav-b2b-mobile">Wholesale / B2B</Link>
+            <Link to="/testimonials" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide uppercase hover:text-[#7A1F3D] transition-colors" data-testid="nav-testimonials-mobile">Testimonials</Link>
+            <Link to="/b2b" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium tracking-wide uppercase hover:text-[#7A1F3D] transition-colors" data-testid="nav-b2b-mobile">Bulk Purchase</Link>
             {user ? (
               <div className="space-y-2">
                 <p className="text-sm font-semibold tracking-wide uppercase text-[#1A1A1A]">Profile</p>

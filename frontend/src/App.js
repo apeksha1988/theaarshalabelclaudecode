@@ -32,6 +32,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const FestivePage = lazy(() => import('./pages/FestivePage'));
 const B2BPage = lazy(() => import('./pages/B2BPage'));
+const TestimonialsPage = lazy(() => import('./pages/TestimonialsPage'));
 const B2BCataloguePage = lazy(() => import('./pages/B2BCataloguePage'));
 const AdminB2BPage = lazy(() => import('./pages/AdminB2BPage'));
 const AdminStockNotifyPage = lazy(() => import('./pages/AdminStockNotifyPage'));
@@ -80,6 +81,7 @@ function AppRoutes() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/festive" element={<FestivePage />} />
         <Route path="/b2b" element={<B2BPage />} />
+        <Route path="/testimonials" element={<TestimonialsPage />} />
         <Route path="/b2b/catalogue" element={<B2BCataloguePage />} />
         <Route path="/track-order" element={<TrackOrderPage />} />
         <Route path="/refund-policy" element={<RefundPolicyPage />} />
