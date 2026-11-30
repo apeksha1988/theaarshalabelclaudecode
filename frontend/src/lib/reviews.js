@@ -28,14 +28,14 @@ export const REVIEWS = [
     productId: null,
   },
   {
-    id: 'review-whatsapp-roshan-1',
-    name: 'Roshan',
+    id: 'review-whatsapp-3',
+    name: 'Verified Customer',
     rating: 5,
     date: '2026-11',
     verified: true,
-    // Genuine WhatsApp review — customer shared photos of herself wearing the order.
+    // Genuine WhatsApp review (customer identity kept private; she shared photos wearing the order).
     text: 'I was doubting whether the page was real or a scam because of the images, but I am in LOVE with this earring!',
-    image: '/images/reviews/roshan-review.webp',
+    image: '/images/reviews/whatsapp-review-3.webp',
     productId: null,
   },
   {
