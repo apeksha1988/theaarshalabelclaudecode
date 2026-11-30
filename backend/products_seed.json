@@ -1388,5 +1388,23 @@
     "availability": "In Stock",
     "set_includes": "1 Multicolour Heritage Statement Necklace with Elephant Motifs + 1 Pair of Matching Elephant Drop Statement Earrings (3 pieces)",
     "created_at": "2026-11-29T12:00:00.000000"
+  },
+  {
+    "product_id": "prod_d03a553b2741",
+    "name": "Roselle – Blush Moissanite Layered Necklace Set",
+    "description": "The Roselle Blush Moissanite Layered Necklace Set is contemporary royal elegance in a soft, romantic palette. Two graceful layers of irregular-cut moissanite stones are framed in gold-tone bezels and accented with delicate blush-pink stones, finished with matching moissanite drop earrings. Understated yet luxurious, it is a beautiful choice for weddings, engagements, receptions and festive celebrations.",
+    "price": 543700,
+    "currency": "INR",
+    "images": [
+      "/images/roselle-blush-moissanite-layered-necklace-set-model-1.webp",
+      "/images/roselle-blush-moissanite-layered-necklace-set-detail-1.webp",
+      "/images/roselle-blush-moissanite-layered-necklace-set-model-2.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Double-Layer Moissanite Necklace Set",
+    "materials": "Jewellery alloy base with rich gold-tone finish, Moissanite primary stones (oval, cushion, rounded-square and irregular shapes), Round faceted blush-pink accent stones, Micro-sized white diamond-look (CZ) halo stones, Gold-tone bezel-style settings with micro-stone halos",
+    "availability": "In Stock",
+    "set_includes": "1 Double-Layered Moissanite Necklace + 1 Pair of Matching Moissanite Drop Earrings",
+    "created_at": "2026-11-30T12:00:00.000000"
   }
 ]
