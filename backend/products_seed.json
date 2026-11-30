@@ -1509,5 +1509,23 @@
     "availability": "In Stock",
     "set_includes": "1 Pair of Gajraaj Coral Blush Statement Earrings",
     "created_at": "2026-11-30T15:00:00.000000"
+  },
+  {
+    "product_id": "prod_7e9baeab7010",
+    "name": "Gulnoor – Champagne Floral Statement Studs",
+    "description": "The Gulnoor Champagne Floral Statement Studs are everyday elegance with a regal touch. A polki-inspired six-petal flower in warm gold-tone is set with champagne-white stones and finished with a delicate micro-stone halo. Light, versatile studs that lift both festive and everyday looks.",
+    "price": 182800,
+    "currency": "INR",
+    "images": [
+      "/images/gulnoor-champagne-floral-statement-studs-model-1.webp",
+      "/images/gulnoor-champagne-floral-statement-studs-model-2.webp",
+      "/images/gulnoor-champagne-floral-statement-studs-detail-1.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Statement Stud Earrings",
+    "materials": "Jewellery alloy base with gold-tone finish, Polki-inspired champagne-white decorative stones, Micro-stone (CZ) halo, Six-petal floral design",
+    "availability": "In Stock",
+    "set_includes": "1 Pair of Gulnoor Champagne Floral Statement Studs (2 Pieces)",
+    "created_at": "2026-11-30T15:30:00.000000"
   }
 ]
