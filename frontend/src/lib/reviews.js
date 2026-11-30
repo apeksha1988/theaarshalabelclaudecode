@@ -17,6 +17,17 @@
 //
 export const REVIEWS = [
   {
+    id: 'review-whatsapp-sunesh-1',
+    name: 'Sunesh Balhara',
+    rating: 5,
+    date: '2026-11',
+    verified: true,
+    // Genuine WhatsApp review after delivery.
+    text: 'It is awesome — very good packaging, and thanks for delivering timely!',
+    image: '/images/reviews/sunesh-review.webp',
+    productId: null,
+  },
+  {
     id: 'review-whatsapp-roshan-1',
     name: 'Roshan',
     rating: 5,
