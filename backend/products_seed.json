@@ -1475,5 +1475,22 @@
     "availability": "In Stock",
     "set_includes": "1 Pair of Gajraaj Royal Blue Statement Earrings",
     "created_at": "2026-11-30T14:00:00.000000"
+  },
+  {
+    "product_id": "prod_86bc4a31c1bd",
+    "name": "Gajraaj – Golden Amber Statement Earrings",
+    "description": "The Gajraaj Golden Amber Statement Earrings pair heritage charm with contemporary drama. A sparkling pavé elephant (gajraaj) motif sits between an ivory pearl top with a ruby-red accent and a warm honey-yellow golden-amber drop, all set in antique gold-tone with diamond-look CZ stones. Bold long danglers for festive evenings, cocktails and party wear.",
+    "price": 145100,
+    "currency": "INR",
+    "images": [
+      "/images/gajraaj-golden-amber-statement-earrings-model-1.webp",
+      "/images/gajraaj-golden-amber-statement-earrings-detail-1.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Statement Dangler Earrings",
+    "materials": "Jewellery alloy base with antique gold-tone finish, Diamond-look CZ stones, Honey-yellow / golden-amber centre stone, Ruby-red accent stone, Ivory-white pearls, Pavé elephant (gajraaj) motif",
+    "availability": "In Stock",
+    "set_includes": "1 Pair of Gajraaj Golden Amber Statement Earrings",
+    "created_at": "2026-11-30T14:30:00.000000"
   }
 ]
