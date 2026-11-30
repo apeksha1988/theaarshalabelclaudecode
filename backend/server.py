@@ -1757,6 +1757,32 @@ async def get_order_task(request: Request):
     return o
 
 
+# Recent orders summary (owner-only via TASKS_TOKEN) — a lightweight list for
+# reviewing orders without the admin dashboard. e.g. ?token=…&limit=30&status=paid
+@api_router.api_route("/tasks/list-orders", methods=["GET", "POST"])
+async def list_orders_task(request: Request):
+    if not TASKS_TOKEN or request.query_params.get("token") != TASKS_TOKEN:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    try:
+        limit = min(500, max(1, int(request.query_params.get("limit", "50"))))
+    except ValueError:
+        limit = 50
+    q = {}
+    status = request.query_params.get("status")
+    if status == "placed":  # real placed orders (paid online or COD confirmed)
+        q = {"status": {"$in": ["paid", "cod_confirmed"]}}
+    elif status:
+        q = {"status": status}
+    proj = {
+        "_id": 0, "order_id": 1, "created_at": 1, "status": 1, "payment_method": 1,
+        "fulfillment_status": 1, "total": 1, "email": 1, "source": 1,
+        "shipping_address.name": 1, "shipping_address.phone": 1, "shipping_address.city": 1,
+        "items.name": 1, "items.quantity": 1,
+    }
+    rows = await orders_collection.find(q, proj).sort("created_at", -1).to_list(limit)
+    return {"count": len(rows), "orders": rows}
+
+
 # Set ONE product's images array verbatim (comma-separated paths) — for adding,
 # removing or reordering gallery images without a delete+reinsert (sync only
 # INSERTs). e.g. ?token=…&product_id=prod_x&images=/images/a.webp,/images/b.webp
