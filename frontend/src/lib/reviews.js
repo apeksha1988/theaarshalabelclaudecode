@@ -17,6 +17,39 @@
 //
 export const REVIEWS = [
   {
+    id: 'review-whatsapp-6',
+    name: 'Verified Customer',
+    rating: 5,
+    date: '2026-12',
+    verified: true,
+    // Genuine WhatsApp review after delivery.
+    text: 'It looks so premium and elegant — I am in love with it. Thank you, Aarsha Label, for a great experience!',
+    image: '/images/reviews/whatsapp-review-6.webp',
+    productId: null,
+  },
+  {
+    id: 'review-whatsapp-5',
+    name: 'Verified Customer',
+    rating: 5,
+    date: '2026-12',
+    verified: true,
+    // Genuine WhatsApp review after delivery.
+    text: 'The piece is fantastic and the quality is really good. I loved the unboxing experience. Thank you!',
+    image: '/images/reviews/whatsapp-review-5.webp',
+    productId: null,
+  },
+  {
+    id: 'review-whatsapp-4',
+    name: 'Verified Customer',
+    rating: 5,
+    date: '2026-12',
+    verified: true,
+    // Genuine WhatsApp review after delivery.
+    text: 'The earrings look so pretty — I am going to order another set for my sister. You have got a permanent customer now!',
+    image: '/images/reviews/whatsapp-review-4.webp',
+    productId: null,
+  },
+  {
     id: 'review-whatsapp-2',
     name: 'Verified Customer',
     rating: 5,
