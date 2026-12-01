@@ -17,6 +17,17 @@
 //
 export const REVIEWS = [
   {
+    id: 'review-whatsapp-7',
+    name: 'Verified Customer',
+    rating: 5,
+    date: '2026-12',
+    verified: true,
+    // Genuine WhatsApp review after delivery.
+    text: 'Yes, the quality looks premium — worth the price!',
+    image: '/images/reviews/whatsapp-review-7.webp',
+    productId: null,
+  },
+  {
     id: 'review-whatsapp-6',
     name: 'Verified Customer',
     rating: 5,
