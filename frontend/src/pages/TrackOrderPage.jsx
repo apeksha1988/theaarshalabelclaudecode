@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import api from '../lib/api';
 import ReturnRequestModal from '../components/ReturnRequestModal';
 import { applySeo } from '../lib/seo';
+import { courierTrackingUrl } from '../lib/courier';
 
 const STAGES = [
   { key: 'processing', label: 'Processing' },
@@ -110,9 +111,19 @@ export default function TrackOrderPage() {
 
             {confirmed && <Timeline status={order.fulfillment_status || 'processing'} />}
             {order.tracking_number && (
-              <p className="mt-4 text-sm text-[#1A1A1A]">
-                <span className="text-[#666666]">Tracking: </span>{order.courier ? `${order.courier} — ` : ''}{order.tracking_number}
-              </p>
+              <div className="mt-4 text-sm text-[#1A1A1A]">
+                <p>
+                  <span className="text-[#666666]">Tracking: </span>{order.courier ? `${order.courier} — ` : ''}{order.tracking_number}
+                </p>
+                {courierTrackingUrl(order.courier, order.tracking_number) && (
+                  <a href={courierTrackingUrl(order.courier, order.tracking_number)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 mt-2 text-[#7A1F3D] font-medium hover:underline"
+                    data-testid="track-courier-link">
+                    Track your parcel on {order.courier} →
+                  </a>
+                )}
+              </div>
             )}
 
             <div className="space-y-1 mt-5 pt-4 border-t border-[#E5DCC9]">
