@@ -123,6 +123,7 @@
     "price": 652400,
     "currency": "INR",
     "images": [
+      "/images/sabyasachi-inspired-royale-necklace-set-model-1.webp",
       "/images/sabyasachi-inspired-royale-necklace-set.webp",
       "/images/the-aarsha-s-sabyasachi-inspired-royale-necklace-set-photo1.webp",
       "/images/the-aarsha-s-sabyasachi-inspired-royale-necklace-set-photo2.webp"
@@ -1133,9 +1134,6 @@
     "images": [
       "/images/royal-pichwai-heritage-choker-set-model-4.webp",
       "/images/royal-pichwai-heritage-choker-set.webp",
-      "/images/royal-pichwai-heritage-choker-set-model-1.webp",
-      "/images/royal-pichwai-heritage-choker-set-model-2.webp",
-      "/images/royal-pichwai-heritage-choker-set-model-3.webp",
       "/images/royal-pichwai-heritage-choker-set-model-5.webp"
     ],
     "category": "oxidised",
@@ -1155,9 +1153,6 @@
     "images": [
       "/images/rangmahal-multicolour-heritage-choker-set-model-4.webp",
       "/images/rangmahal-multicolour-heritage-choker-set.webp",
-      "/images/rangmahal-multicolour-heritage-choker-set-model-1.webp",
-      "/images/rangmahal-multicolour-heritage-choker-set-model-2.webp",
-      "/images/rangmahal-multicolour-heritage-choker-set-model-3.webp",
       "/images/rangmahal-multicolour-heritage-choker-set-model-5.webp"
     ],
     "category": "oxidised",
@@ -1177,8 +1172,6 @@
     "images": [
       "/images/neelmayura-royal-meenakari-heritage-choker-set-model-3.webp",
       "/images/neelmayura-royal-meenakari-heritage-choker-set.webp",
-      "/images/neelmayura-royal-meenakari-heritage-choker-set-model-1.webp",
-      "/images/neelmayura-royal-meenakari-heritage-choker-set-model-2.webp",
       "/images/neelmayura-royal-meenakari-heritage-choker-set-model-4.webp"
     ],
     "category": "oxidised",
