@@ -1131,10 +1131,12 @@
     "price": 389300,
     "currency": "INR",
     "images": [
+      "/images/royal-pichwai-heritage-choker-set-model-4.webp",
       "/images/royal-pichwai-heritage-choker-set.webp",
       "/images/royal-pichwai-heritage-choker-set-model-1.webp",
       "/images/royal-pichwai-heritage-choker-set-model-2.webp",
-      "/images/royal-pichwai-heritage-choker-set-model-3.webp"
+      "/images/royal-pichwai-heritage-choker-set-model-3.webp",
+      "/images/royal-pichwai-heritage-choker-set-model-5.webp"
     ],
     "category": "oxidised",
     "product_type": "Traditional Heritage Choker Set",
@@ -1151,10 +1153,12 @@
     "price": 353300,
     "currency": "INR",
     "images": [
+      "/images/rangmahal-multicolour-heritage-choker-set-model-4.webp",
       "/images/rangmahal-multicolour-heritage-choker-set.webp",
       "/images/rangmahal-multicolour-heritage-choker-set-model-1.webp",
       "/images/rangmahal-multicolour-heritage-choker-set-model-2.webp",
-      "/images/rangmahal-multicolour-heritage-choker-set-model-3.webp"
+      "/images/rangmahal-multicolour-heritage-choker-set-model-3.webp",
+      "/images/rangmahal-multicolour-heritage-choker-set-model-5.webp"
     ],
     "category": "oxidised",
     "product_type": "Multicolour Heritage Choker Set",
@@ -1171,9 +1175,11 @@
     "price": 366800,
     "currency": "INR",
     "images": [
+      "/images/neelmayura-royal-meenakari-heritage-choker-set-model-3.webp",
       "/images/neelmayura-royal-meenakari-heritage-choker-set.webp",
       "/images/neelmayura-royal-meenakari-heritage-choker-set-model-1.webp",
-      "/images/neelmayura-royal-meenakari-heritage-choker-set-model-2.webp"
+      "/images/neelmayura-royal-meenakari-heritage-choker-set-model-2.webp",
+      "/images/neelmayura-royal-meenakari-heritage-choker-set-model-4.webp"
     ],
     "category": "oxidised",
     "product_type": "Meenakari Heritage Choker Set",
