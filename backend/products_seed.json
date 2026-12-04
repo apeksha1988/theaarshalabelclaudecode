@@ -1460,6 +1460,25 @@
     "created_at": "2026-11-30T13:30:00.000000"
   },
   {
+    "product_id": "prod_98af2852caec",
+    "name": "Noorani – Mint Green Pachi Kundan Choker Set",
+    "description": "The Noorani Mint Green Pachi Kundan Choker Set is a soft, regal take on traditional Kundan artistry. Clover-like clusters of white Kundan-style stones — set in square, pear, oval and round shapes — sit within a warm gold-tone frame, crowned by a graceful chand pendant and finished with delicate mint-green beads and ivory pearl clusters. Paired with matching chandbali earrings, it is an elegant, feminine choice for weddings, festive pujas and intimate celebrations.",
+    "price": 469000,
+    "currency": "INR",
+    "images": [
+      "/images/noorani-mint-green-pachi-kundan-choker-set-model-1.webp",
+      "/images/noorani-mint-green-pachi-kundan-choker-set.webp",
+      "/images/noorani-mint-green-pachi-kundan-choker-set-model-2.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Pachi Kundan Choker Necklace Set",
+    "materials": "Brass / jewellery-alloy base with traditional gold-tone finish, White Kundan-style stones in square, pear, oval and round shapes (enclosed Kundan setting), Mint-green translucent decorative beads, Small green accent beads, Ivory-white imitation pearl clusters, Floral motifs with a circular chand pendant",
+    "availability": "In Stock",
+    "set_includes": "1 Mint Green Kundan-Style Choker Necklace + 1 Pair of Matching Chandbali Earrings",
+    "created_at": "2026-12-04T00:00:00.000000",
+    "updated_at": "2026-12-04T00:00:00.000000"
+  },
+  {
     "product_id": "prod_b9c2c97d5b74",
     "name": "Gajraaj – Royal Blue Statement Earrings",
     "description": "The Gajraaj Royal Blue Statement Earrings make a bold, regal statement. A sparkling pavé elephant (gajraaj) motif sits between an ivory pearl top and a rich royal sapphire-blue drop, all set in antique gold-tone with diamond-look CZ stones. Dramatic long danglers for festive evenings, cocktails and party wear.",
