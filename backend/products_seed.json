@@ -1622,5 +1622,24 @@
     "set_includes": "1 Pair of Marudhara Ruby Kundan Camel Hoop Earrings",
     "created_at": "2026-12-04T00:00:00.000000",
     "updated_at": "2026-12-04T00:00:00.000000"
+  },
+  {
+    "product_id": "prod_0c7df7972efa",
+    "name": "Marudhara – Ivory Kundan Camel Hoop Earrings",
+    "description": "The Marudhara Ivory Kundan Camel Hoop Earrings carry the romance of Rajasthan's desert in a soft, bridal palette. A twisted rope-style gold-tone hoop frames a textured camel (marudhara) motif, set with clear white Kundan-style stones and finished with ivory pearl drops. Lightweight yet striking, they are an elegant pick for weddings, festive days and statement styling.",
+    "price": 198100,
+    "currency": "INR",
+    "images": [
+      "/images/marudhara-ivory-kundan-camel-hoop-earrings.webp",
+      "/images/marudhara-ivory-kundan-camel-hoop-earrings-model-1.webp",
+      "/images/marudhara-ivory-kundan-camel-hoop-earrings-detail-1.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Kundan Hoop Earrings",
+    "materials": "Jewellery alloy base with antique gold-tone finish, White Kundan-style stones in pear, oval and round shapes (Jadau-inspired enclosed setting), Ivory-white imitation pearls, Twisted rope-style hoop framework, Textured golden camel (marudhara) motif",
+    "availability": "In Stock",
+    "set_includes": "1 Pair of Marudhara Ivory Kundan Camel Hoop Earrings",
+    "created_at": "2026-12-04T00:00:00.000000",
+    "updated_at": "2026-12-04T00:00:00.000000"
   }
 ]
