@@ -1603,5 +1603,24 @@
     "availability": "In Stock",
     "set_includes": "Heritage Peacock Choker Necklace + Matching Peacock Drop Earrings",
     "created_at": "2026-12-02T09:48:44.325396"
+  },
+  {
+    "product_id": "prod_e8011e65a489",
+    "name": "Marudhara – Ruby Kundan Camel Hoop Earrings",
+    "description": "The Marudhara Ruby Kundan Camel Hoop Earrings carry the romance of Rajasthan's desert. A twisted rope-style gold-tone hoop frames a textured camel (marudhara) motif, set with ruby-pink Kundan-style stones and finished with ivory pearl drops. Lightweight yet striking, they are a playful-regal pick for festive days, mehndis and statement styling.",
+    "price": 198100,
+    "currency": "INR",
+    "images": [
+      "/images/marudhara-ruby-kundan-camel-hoop-earrings.webp",
+      "/images/marudhara-ruby-kundan-camel-hoop-earrings-model-1.webp",
+      "/images/marudhara-ruby-kundan-camel-hoop-earrings-detail-1.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Kundan Hoop Earrings",
+    "materials": "Jewellery alloy base with antique gold-tone finish, Ruby-pink Kundan-style stones in pear, oval and round shapes (enclosed Kundan setting), Ivory-white imitation pearls, Twisted rope-style hoop framework, Textured metallic camel (marudhara) motif",
+    "availability": "In Stock",
+    "set_includes": "1 Pair of Marudhara Ruby Kundan Camel Hoop Earrings",
+    "created_at": "2026-12-04T00:00:00.000000",
+    "updated_at": "2026-12-04T00:00:00.000000"
   }
 ]
