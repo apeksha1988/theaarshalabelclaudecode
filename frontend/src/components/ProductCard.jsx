@@ -4,6 +4,7 @@ import { ShoppingBag, Check, Heart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { isOutOfStock } from '../lib/stock';
+import { isNewArrival } from '../lib/newArrivals';
 import { sizesForProduct } from '../lib/sizes';
 
 export default function ProductCard({ product }) {
@@ -24,6 +25,7 @@ export default function ProductCard({ product }) {
   const isLimited = !soldOut && /limited|exclusive/i.test(product.availability || '');
   const onSale = !soldOut && product.mrp && product.mrp > product.price;
   const discountPct = product.discount_percent || (onSale ? Math.round((1 - product.price / product.mrp) * 100) : 0);
+  const isNew = !soldOut && isNewArrival(product);
 
   // Use a lightweight card thumbnail (…-thumb.webp) for the grid; fall back to
   // the full image if a thumbnail doesn't exist for this product.
@@ -77,6 +79,10 @@ export default function ProductCard({ product }) {
           {soldOut ? (
             <span className="absolute top-3 left-3 bg-[#1A1A1A]/85 text-white text-[10px] font-medium tracking-[0.15em] uppercase px-3 py-1 backdrop-blur-sm" data-testid="sold-out-badge">
               Sold Out
+            </span>
+          ) : isNew ? (
+            <span className="absolute top-3 left-3 bg-[#1F6B52] text-white text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 backdrop-blur-sm" data-testid="new-badge">
+              New In
             </span>
           ) : onSale ? (
             <span className="absolute top-3 left-3 bg-[#C0672A] text-white text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 backdrop-blur-sm" data-testid="sale-badge">
