@@ -73,6 +73,27 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Clean + validate the shipping details before placing the order, so
+    // garbled addresses (repeated text, PIN typed into the country field,
+    // malformed phone/PIN) can't reach the courier and trip its fraud filter.
+    const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+    const name = clean(formData.name);
+    const line1 = clean(formData.line1);
+    const line2 = clean(formData.line2);
+    const city = clean(formData.city);
+    const state = clean(formData.state);
+    const postal = (formData.postal_code || '').replace(/\D/g, '');
+    // Keep digits only; drop a leading 91/0 so "+91 76529…" or "091…" still works.
+    const phone = (formData.phone || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+
+    if (name.length < 2) { alert('Please enter the full name for delivery.'); return; }
+    if (line1.length < 5) { alert('Please enter a valid address (House / flat, street).'); return; }
+    if (!city) { alert('Please enter the city.'); return; }
+    if (!state) { alert('Please enter the state.'); return; }
+    if (!/^[1-9]\d{5}$/.test(postal)) { alert('Please enter a valid 6-digit Indian PIN code.'); return; }
+    if (!/^[6-9]\d{9}$/.test(phone)) { alert('Please enter a valid 10-digit mobile number.'); return; }
+
     setLoading(true);
     trackBeginCheckout(cartItems, cartTotal / 100);
 
@@ -90,14 +111,14 @@ export default function CheckoutPage() {
       currency: 'INR',
       coupon: null,
       shipping_address: {
-        name: formData.name,
-        line1: formData.line1,
-        line2: formData.line2 || '',
-        city: formData.city,
-        state: formData.state,
-        postal_code: formData.postal_code,
-        country: formData.country,
-        phone: formData.phone || '',
+        name,
+        line1,
+        line2,
+        city,
+        state,
+        postal_code: postal,
+        country: 'India', // store delivers only within India
+        phone,
       },
       redirect_url: redirectUrl,
     };
@@ -223,6 +244,7 @@ export default function CheckoutPage() {
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
                       required
+                      maxLength={60}
                       data-testid="checkout-name"
                     />
                   </div>
@@ -237,6 +259,7 @@ export default function CheckoutPage() {
                       onChange={(e) => setFormData({ ...formData, line1: e.target.value })}
                       className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
                       required
+                      maxLength={120}
                       data-testid="checkout-address1"
                     />
                   </div>
@@ -250,6 +273,7 @@ export default function CheckoutPage() {
                       value={formData.line2}
                       onChange={(e) => setFormData({ ...formData, line2: e.target.value })}
                       className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
+                      maxLength={120}
                       data-testid="checkout-address2"
                     />
                   </div>
@@ -265,6 +289,7 @@ export default function CheckoutPage() {
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
                         required
+                        maxLength={50}
                         data-testid="checkout-city"
                       />
                     </div>
@@ -279,6 +304,7 @@ export default function CheckoutPage() {
                         onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                         className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
                         required
+                        maxLength={50}
                         data-testid="checkout-state"
                       />
                     </div>
@@ -292,23 +318,26 @@ export default function CheckoutPage() {
                         id="postal_code"
                         type="text"
                         value={formData.postal_code}
-                        onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })}
+                        onChange={(e) => setFormData({ ...formData, postal_code: e.target.value.replace(/\D/g, '').slice(0, 6) })}
                         className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
                         required
+                        inputMode="numeric"
+                        maxLength={6}
                         data-testid="checkout-postal"
                       />
                     </div>
                     <div>
                       <label htmlFor="country" className="block text-sm uppercase tracking-wide text-[#666666] mb-2">
-                        Country *
+                        Country
                       </label>
                       <input
                         id="country"
                         type="text"
-                        value={formData.country}
-                        onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                        className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
-                        required
+                        value="India"
+                        readOnly
+                        aria-readonly="true"
+                        className="w-full border-b border-[#EAE5D9] bg-transparent py-2 text-[#666666] cursor-not-allowed focus:outline-none"
+                        title="We currently deliver only within India"
                         data-testid="checkout-country"
                       />
                     </div>
@@ -321,9 +350,11 @@ export default function CheckoutPage() {
                       id="phone"
                       type="tel"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/[^\d+\s-]/g, '').slice(0, 15) })}
                       className="w-full border-b border-[#EAE5D9] bg-transparent py-2 focus:outline-none focus:border-[#7A1F3D] transition-colors"
                       required
+                      inputMode="tel"
+                      placeholder="10-digit mobile number"
                       data-testid="checkout-phone"
                     />
                   </div>
