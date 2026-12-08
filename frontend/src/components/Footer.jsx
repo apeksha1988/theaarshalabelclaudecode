@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Instagram, Facebook } from 'lucide-react';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -15,6 +16,31 @@ export default function Footer() {
             <p className="text-sm text-[#A89F92] leading-relaxed mt-3">
               Bangalore, Karnataka, India
             </p>
+
+            {/* Social links */}
+            <p className="text-xs uppercase tracking-[0.2em] text-[#A89F92] mt-6 mb-3">Follow Us</p>
+            <div className="flex items-center gap-3" data-testid="footer-social">
+              <a
+                href="https://instagram.com/theaarshalabel"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="The Aarsha Label on Instagram"
+                className="w-9 h-9 flex items-center justify-center rounded-full border border-[#3a3530] text-[#A89F92] hover:text-white hover:border-white transition-colors"
+                data-testid="footer-instagram"
+              >
+                <Instagram className="w-[18px] h-[18px]" strokeWidth={1.75} />
+              </a>
+              <a
+                href="https://www.facebook.com/share/1EVQBeQAj5/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="The Aarsha Label on Facebook"
+                className="w-9 h-9 flex items-center justify-center rounded-full border border-[#3a3530] text-[#A89F92] hover:text-white hover:border-white transition-colors"
+                data-testid="footer-facebook"
+              >
+                <Facebook className="w-[18px] h-[18px]" strokeWidth={1.75} />
+              </a>
+            </div>
           </div>
 
           <div>
