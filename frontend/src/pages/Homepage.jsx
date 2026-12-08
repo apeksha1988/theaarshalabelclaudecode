@@ -277,13 +277,13 @@ export default function Homepage() {
                     <Icon className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div>
-                    <p className="font-serif text-base sm:text-lg leading-tight text-[#1A1A1A]">{title}</p>
+                    <p className="font-serif text-base sm:text-lg leading-tight text-[#7A1F3D]">{title}</p>
                     <p className="text-xs sm:text-sm text-[#666666] mt-0.5">{sub}</p>
                   </div>
                 </div>
               );
               return to ? (
-                <Link key={title} to={to} data-testid={testid} className="block">{inner}</Link>
+                <Link key={title} to={to} data-testid={testid} className="block text-[#7A1F3D]">{inner}</Link>
               ) : (
                 <div key={title} data-testid={testid}>{inner}</div>
               );
