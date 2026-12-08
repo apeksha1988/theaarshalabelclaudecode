@@ -6,6 +6,7 @@ import PromoBanner from '../components/PromoBanner';
 import { cartOrderLink } from '../lib/whatsappOrder';
 import { applySeo } from '../lib/seo';
 import { BULK_OFFER, piecesToUnlock } from '../lib/promo';
+import { productSlug } from '../lib/slug';
 
 export default function CartPage() {
   const { cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
@@ -50,7 +51,7 @@ export default function CartPage() {
             {cartItems.map((item) => (
               <div key={`${item.product_id}-${item.size || ''}`} className="flex gap-6 pb-6 border-b border-[#EAE5D9]" data-testid={`cart-item-${item.product_id}`}>
                 <Link
-                  to={`/product/${item.product_id}`}
+                  to={`/product/${productSlug(item)}`}
                   className="w-32 h-32 bg-[#F5F0E6] overflow-hidden flex-shrink-0 block"
                   aria-label={`View ${item.name}`}
                 >
@@ -63,7 +64,7 @@ export default function CartPage() {
                 </Link>
                 <div className="flex-1">
                   <h3 className="text-lg font-serif font-medium text-[#1A1A1A] mb-2" data-testid="cart-item-name">
-                    <Link to={`/product/${item.product_id}`} className="hover:text-[#7A1F3D] transition-colors">
+                    <Link to={`/product/${productSlug(item)}`} className="hover:text-[#7A1F3D] transition-colors">
                       {item.name}
                     </Link>
                   </h3>

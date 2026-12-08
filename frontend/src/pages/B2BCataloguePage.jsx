@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import api from '../lib/api';
 import { applySeo } from '../lib/seo';
 import { getCachedProducts, setCachedProducts } from '../lib/productCache';
+import { productSlug } from '../lib/slug';
 
 export default function B2BCataloguePage() {
   const [products, setProducts] = useState(() => getCachedProducts() || []);
@@ -61,7 +62,7 @@ export default function B2BCataloguePage() {
               const img = (p.images && p.images[0]) || '';
               const thumb = img.replace(/\.webp$/i, '-thumb.webp');
               return (
-                <Link key={p.product_id} to={`/product/${p.product_id}`} className="group block" data-testid="b2b-catalogue-item">
+                <Link key={p.product_id} to={`/product/${productSlug(p)}`} className="group block" data-testid="b2b-catalogue-item">
                   <div className="bg-[#F5F0E6] aspect-[4/5] overflow-hidden mb-3">
                     <img
                       src={thumb}

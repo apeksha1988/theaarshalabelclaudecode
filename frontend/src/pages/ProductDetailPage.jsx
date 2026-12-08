@@ -14,12 +14,15 @@ import { applySeo, productJsonLd } from '../lib/seo';
 import { productGroup } from '../lib/productGroups';
 import { getCachedProducts, setCachedProducts } from '../lib/productCache';
 import { trackViewContent } from '../lib/analytics';
+import { productSlug, matchesProduct } from '../lib/slug';
 
 export default function ProductDetailPage() {
-  const { productId } = useParams();
+  // The URL param is the clean slug (e.g. rustic-peacock-charm-choker-set), but
+  // legacy prod_xxx links still resolve via matchesProduct.
+  const { productId: param } = useParams();
   // Seed straight from the cached snapshot so the product renders on the very
   // first paint — no "Loading product..." spinner flash.
-  const initialCached = (getCachedProducts() || []).find((p) => p.product_id === productId);
+  const initialCached = (getCachedProducts() || []).find((p) => matchesProduct(p, param));
   const [product, setProduct] = useState(initialCached || null);
   const [loading, setLoading] = useState(!initialCached);
   const [quantity, setQuantity] = useState(1);
@@ -35,7 +38,7 @@ export default function ProductDetailPage() {
     // Render instantly from the cached/snapshot list (name, price, image),
     // then load the full product (description, all images) in the background.
     // Avoids a 30–50s "Loading product..." wait during a Render cold start.
-    const cached = (getCachedProducts() || []).find((p) => p.product_id === productId);
+    const cached = (getCachedProducts() || []).find((p) => matchesProduct(p, param));
     if (cached) {
       setProduct(cached);
       setLoading(false);
@@ -47,7 +50,7 @@ export default function ProductDetailPage() {
     setActiveImage(0);
     window.scrollTo(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productId]);
+  }, [param]);
 
   // Full catalog (for related products) — cached list shows instantly.
   useEffect(() => {
@@ -82,7 +85,7 @@ export default function ProductDetailPage() {
       title: `${product.name}${price}`,
       description: (product.description || '').slice(0, 160),
       image: product.images?.[0],
-      path: `/product/${product.product_id}`,
+      path: `/product/${productSlug(product)}`,
       jsonLd: productJsonLd(product),
     });
   }, [product]);
@@ -97,7 +100,7 @@ export default function ProductDetailPage() {
 
   const fetchProduct = async () => {
     try {
-      const response = await api.get(`/products/${productId}`);
+      const response = await api.get(`/products/${param}`);
       setProduct(response.data);
     } catch (error) {
       console.error('Failed to fetch product:', error);

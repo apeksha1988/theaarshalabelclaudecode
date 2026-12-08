@@ -30,7 +30,18 @@ export function applySeo({ title, description, image, path, jsonLd, noindex } = 
   setMeta('property', 'og:type', 'website');
   setMeta('property', 'og:site_name', SITE);
   setMeta('property', 'og:image', image ? (image.startsWith('http') ? image : BASE_URL + image) : `${BASE_URL}/images/logo.webp`);
-  if (path !== undefined) setMeta('property', 'og:url', BASE_URL + path);
+  if (path !== undefined) {
+    setMeta('property', 'og:url', BASE_URL + path);
+    // Canonical tag consolidates legacy /product/prod_xxx links onto the clean
+    // slug URL so search engines don't see duplicate pages.
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', BASE_URL + path);
+  }
   setMeta('name', 'twitter:card', 'summary_large_image');
 
   const id = 'seo-jsonld';
@@ -49,6 +60,7 @@ export function applySeo({ title, description, image, path, jsonLd, noindex } = 
 }
 
 import { isOutOfStock } from './stock';
+import { productSlug } from './slug';
 
 // schema.org Product structured data -> price/availability rich results.
 export function productJsonLd(product) {
@@ -63,7 +75,7 @@ export function productJsonLd(product) {
   if (product.price !== null && product.price !== undefined) {
     data.offers = {
       '@type': 'Offer',
-      url: `${BASE_URL}/product/${product.product_id}`,
+      url: `${BASE_URL}/product/${productSlug(product)}`,
       priceCurrency: product.currency || 'INR',
       price: (product.price / 100).toFixed(0),
       availability: isOutOfStock(product)

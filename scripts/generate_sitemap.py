@@ -4,6 +4,8 @@ Re-run this whenever products are added/removed, then commit the sitemap:
     python scripts/generate_sitemap.py
 """
 import json
+import re
+import unicodedata
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -11,6 +13,16 @@ from pathlib import Path
 BASE = "https://www.theaarshalabel.com"
 API = "https://api.theaarshalabel.com/api/products"
 OUT = Path(__file__).resolve().parent.parent / "frontend" / "public" / "sitemap.xml"
+
+
+def slugify(s):
+    """Clean-URL slug — keep identical to frontend/src/lib/slug.js and the
+    _slugify in backend/server.py."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = s.encode("ascii", "ignore").decode("ascii")
+    s = s.lower().replace("'", "")
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
 
 STATIC_PAGES = [
     ("/", "weekly", "1.0"),
@@ -36,9 +48,18 @@ def main():
     <priority>{prio}</priority>
   </url>""")
 
+    # Guard: slugs must be unique, else two products would share a URL.
+    seen = {}
     for p in products:
+        slug = slugify(p.get("name", "")) or p["product_id"]
+        if slug in seen:
+            print(f"  WARNING: duplicate slug '{slug}' for {p['product_id']} "
+                  f"and {seen[slug]} — names collide, falling back to id")
+            slug = p["product_id"]
+        else:
+            seen[slug] = p["product_id"]
         urls.append(f"""  <url>
-    <loc>{BASE}/product/{p['product_id']}</loc>
+    <loc>{BASE}/product/{slug}</loc>
     <lastmod>{today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

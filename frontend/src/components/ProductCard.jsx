@@ -6,6 +6,7 @@ import { useWishlist } from '../context/WishlistContext';
 import { isOutOfStock } from '../lib/stock';
 import { isNewArrival } from '../lib/newArrivals';
 import { sizesForProduct } from '../lib/sizes';
+import { productSlug } from '../lib/slug';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -53,7 +54,7 @@ export default function ProductCard({ product }) {
     if (!hasPrice || soldOut) return;
     // Sized items (bangles/kadas) need a size chosen first — send to the product page.
     if (sizesForProduct(product).length) {
-      navigate(`/product/${product.product_id}`);
+      navigate(`/product/${productSlug(product)}`);
       return;
     }
     addToCart(product, 1);
@@ -62,7 +63,7 @@ export default function ProductCard({ product }) {
 
   return (
     <div className="group flex flex-col h-full" data-testid={`product-card-${product.product_id}`}>
-      <Link to={`/product/${product.product_id}`} className="block">
+      <Link to={`/product/${productSlug(product)}`} className="block">
         <div className="relative bg-[#F5F0E6] w-full aspect-[4/5] overflow-hidden mb-4">
           <img
             src={thumbImage}

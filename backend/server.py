@@ -13,6 +13,8 @@ from datetime import datetime, timezone, timedelta
 import hmac
 import hashlib
 import json
+import re
+import unicodedata
 import bcrypt
 import asyncio
 import httpx
@@ -114,7 +116,7 @@ async def google_feed():
             "id": x["product_id"],
             "title": (x.get("name", ""))[:140],
             "description": desc,
-            "link": f"{SITE}/product/{x['product_id']}",
+            "link": f"{SITE}/product/{_slugify(x.get('name', '')) or x['product_id']}",
             "image_link": SITE + imgs[0] if imgs else "",
             "additional_image_link": addl,
             "availability": "in_stock",
@@ -177,7 +179,7 @@ async def meta_feed():
             "condition": "new",
             "price": f"{(mrp if on_sale else price) / 100:.2f} INR",
             "sale_price": f"{price / 100:.2f} INR" if on_sale else "",
-            "link": f"{SITE}/product/{x['product_id']}",
+            "link": f"{SITE}/product/{_slugify(x.get('name', '')) or x['product_id']}",
             "image_link": img(imgs[0]) if imgs else "",
             "additional_image_link": ",".join(img(i) for i in imgs[1:10]),
             "brand": "The Aarsha Label",
@@ -844,9 +846,28 @@ async def get_products(category: Optional[str] = None):
     products.sort(key=_kind)
     return products
 
+def _slugify(s: str) -> str:
+    """Clean-URL slug from a product name. MUST stay identical to slugify() in
+    frontend/src/lib/slug.js so slug links resolve to the right product."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = s.encode("ascii", "ignore").decode("ascii")   # strip accents / non-ascii
+    s = s.lower().replace("'", "")                      # drop apostrophes
+    s = re.sub(r"[^a-z0-9]+", "-", s)                   # non-alphanumerics -> hyphen
+    return s.strip("-")
+
+
 @api_router.get("/products/{product_id}")
 async def get_product(product_id: str):
+    # Direct match on the stable id (also covers legacy /product/prod_xxx links).
     product = await products_collection.find_one({"product_id": product_id}, {"_id": 0})
+    if not product:
+        # Fall back to resolving a clean slug (e.g. rustic-peacock-charm-choker-set)
+        # by matching slugify(name) across the catalog.
+        target = product_id.lower()
+        async for p in products_collection.find({}, {"_id": 0}):
+            if _slugify(p.get("name", "")) == target:
+                product = p
+                break
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     return product
