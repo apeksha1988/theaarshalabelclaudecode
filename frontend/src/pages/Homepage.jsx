@@ -157,6 +157,16 @@ export default function Homepage() {
     });
   }, [slide]);
 
+  // Preload the remaining hero slides shortly after first paint so rotating to a
+  // slide never flashes the dark background while its image is still loading.
+  useEffect(() => {
+    const t = setTimeout(
+      () => setShownSlides(new Set(HERO_IMAGES.map((_, i) => i))),
+      1200
+    );
+    return () => clearTimeout(t);
+  }, []);
+
   const goTo = (i) => setSlide((i + HERO_IMAGES.length) % HERO_IMAGES.length);
 
   useEffect(() => {
@@ -272,18 +282,18 @@ export default function Homepage() {
             {HIGHLIGHTS.map(({ Icon, title, sub, to }) => {
               const testid = `highlight-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`;
               const inner = (
-                <div className="flex items-center gap-4 h-full bg-white border border-[#EADBD0] border-l-[3px] border-l-[#7A1F3D] px-5 py-5 transition-shadow hover:shadow-md">
-                  <div className="w-11 h-11 rounded-full bg-[#7A1F3D]/10 text-[#7A1F3D] flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-4 h-full bg-[#7A1F3D] border-l-[3px] border-l-[#E6C878] px-5 py-5 transition-colors hover:bg-[#5C172E]">
+                  <div className="w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div>
-                    <p className="font-serif text-base sm:text-lg leading-tight text-[#7A1F3D]">{title}</p>
-                    <p className="text-xs sm:text-sm text-[#666666] mt-0.5">{sub}</p>
+                    <p className="font-serif text-base sm:text-lg leading-tight text-white">{title}</p>
+                    <p className="text-xs sm:text-sm text-white/75 mt-0.5">{sub}</p>
                   </div>
                 </div>
               );
               return to ? (
-                <Link key={title} to={to} data-testid={testid} className="block text-[#7A1F3D]">{inner}</Link>
+                <Link key={title} to={to} data-testid={testid} className="block text-white">{inner}</Link>
               ) : (
                 <div key={title} data-testid={testid}>{inner}</div>
               );
