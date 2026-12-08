@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Percent, Truck, Wallet } from 'lucide-react';
 import api from '../lib/api';
 import ProductCard from '../components/ProductCard';
 import UnboxingVideo from '../components/UnboxingVideo';
-import PromoBanner from '../components/PromoBanner';
 import { applySeo } from '../lib/seo';
 import { getCachedProducts, setCachedProducts } from '../lib/productCache';
 import { visibleProducts } from '../lib/stock';
@@ -23,6 +22,14 @@ const HERO_IMAGES = [
   { image: '/images/riva-ruby-elegance-moissanite-necklace-set-model-1.webp', position: 'center 34%' },
   { image: '/images/rangmahal-multicolour-heritage-choker-set-model-4.webp', position: 'center 22%' },
   { image: '/images/royal-pichwai-heritage-choker-set-model-4.webp', position: 'center 22%' },
+];
+
+// Three key selling points, each highlighted separately in its own block just
+// below the hero. The offer links to the sale view; the rest are informational.
+const HIGHLIGHTS = [
+  { Icon: Percent, title: 'Up to 40% Off', sub: 'On selected sets', to: '/shop?sale=1' },
+  { Icon: Truck, title: 'Free Delivery', sub: 'Across India' },
+  { Icon: Wallet, title: 'Cash on Delivery', sub: 'Available nationwide' },
 ];
 
 // Circular "Shop by Category" row below the hero. Each links to a shop filter
@@ -222,17 +229,9 @@ export default function Homepage() {
               <span className="w-1.5 h-1.5 rotate-45 bg-[#E6C878]" />
               <span className="h-px w-12 sm:w-16 bg-gradient-to-l from-transparent to-[#E6C878]/80" />
             </div>
-            <p className="text-base sm:text-lg font-light leading-relaxed text-white/90 mb-7 max-w-2xl mx-auto" data-testid="hero-subtitle">
+            <p className="text-base sm:text-lg font-light leading-relaxed text-white/90 mb-10 max-w-2xl mx-auto" data-testid="hero-subtitle">
               Exquisite Kundan, Polki &amp; Moissanite jewellery, handcrafted for your forever moments.
             </p>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-[#E6C878]/50 text-white px-5 py-2 rounded-full text-sm font-medium mb-5 backdrop-blur-sm" data-testid="hero-promo">
-              🎁 Festive Sale — up to <span className="font-semibold tracking-wider text-[#F0D79A]">40% off</span> select sets
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm text-white/95 mb-8" data-testid="hero-delivery">
-              <span className="font-medium">🚚 Free Delivery across India</span>
-              <span className="opacity-40 hidden sm:inline">|</span>
-              <span className="font-medium">💵 Cash on Delivery Available</span>
-            </div>
             <div className="flex justify-center">
               <Link
                 to="/shop"
@@ -266,7 +265,32 @@ export default function Homepage() {
         </div>
       </section>
 
-      <PromoBanner />
+      {/* Highlights bar — the three key selling points, each in its own block */}
+      <section className="bg-[#FDFBF7] py-8 md:py-10" data-testid="highlights-bar">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            {HIGHLIGHTS.map(({ Icon, title, sub, to }) => {
+              const testid = `highlight-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`;
+              const inner = (
+                <div className="flex items-center gap-4 h-full bg-white border border-[#EADBD0] border-l-[3px] border-l-[#7A1F3D] px-5 py-5 transition-shadow hover:shadow-md">
+                  <div className="w-11 h-11 rounded-full bg-[#7A1F3D]/10 text-[#7A1F3D] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <p className="font-serif text-base sm:text-lg leading-tight text-[#1A1A1A]">{title}</p>
+                    <p className="text-xs sm:text-sm text-[#666666] mt-0.5">{sub}</p>
+                  </div>
+                </div>
+              );
+              return to ? (
+                <Link key={title} to={to} data-testid={testid} className="block">{inner}</Link>
+              ) : (
+                <div key={title} data-testid={testid}>{inner}</div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Shop by Category — circular tiles that swipe horizontally on mobile */}
       <section className="py-9 md:py-14 bg-[#FBF1F1]" data-testid="category-section">
