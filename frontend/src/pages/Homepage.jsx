@@ -38,6 +38,29 @@ const CATEGORIES = [
   { label: 'Oxidised', to: '/shop?category=oxidised', image: '/images/the-aarsha-s-gulnaar-oxidized-chandbali-earrings-model-1-thumb.webp' },
 ];
 
+// Reorder a list so near-identical variants of one design (e.g. the Ivory and
+// Ruby of the same set) don't sit next to each other. Groups items by design
+// "family" (the first word of the name) and round-robins across families, so
+// adjacent cards look different and the row doesn't read as repetitive.
+function spreadForVariety(items) {
+  const groups = new Map();
+  for (const p of items) {
+    const key = (p.name || '').trim().toLowerCase().split(/[\s–-]/)[0] || p.product_id;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  const buckets = [...groups.values()];
+  const out = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const b of buckets) {
+      if (b.length) { out.push(b.shift()); added = true; }
+    }
+  }
+  return out;
+}
+
 // A short homepage product row rendered as a horizontal carousel: overline +
 // title, a "View all" link, prev/next arrows, and a swipeable track of product
 // cards. Renders nothing when the collection is empty.
@@ -140,9 +163,9 @@ export default function Homepage() {
   // Short curated rows (up to 5 each) instead of a long all-products grid.
   const visible = visibleProducts(products);
   const byNewest = (a, b) => ((b.created_at || '') > (a.created_at || '') ? 1 : -1);
-  const newArrivals = visible.filter(isNewArrival).sort(byNewest).slice(0, 12);
+  const newArrivals = spreadForVariety(visible.filter(isNewArrival).sort(byNewest)).slice(0, 12);
   const bestSellers = visible.filter(isBestSeller).slice(0, 12);
-  const onSale = visible.filter((p) => p.mrp && p.mrp > p.price).slice(0, 12);
+  const onSale = spreadForVariety(visible.filter((p) => p.mrp && p.mrp > p.price)).slice(0, 12);
 
   return (
     <div className="min-h-screen" data-testid="homepage">
