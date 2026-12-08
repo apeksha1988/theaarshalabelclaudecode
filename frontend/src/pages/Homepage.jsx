@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '../lib/api';
@@ -38,10 +38,23 @@ const CATEGORIES = [
   { label: 'Oxidised', to: '/shop?category=oxidised', image: '/images/the-aarsha-s-gulnaar-oxidized-chandbali-earrings-model-1-thumb.webp' },
 ];
 
-// A short homepage product row: overline + title, a "View all" link, and up to
-// five product cards. Renders nothing when the collection is empty.
+// A short homepage product row rendered as a horizontal carousel: overline +
+// title, a "View all" link, prev/next arrows, and a swipeable track of product
+// cards. Renders nothing when the collection is empty.
 function ProductRow({ overline, title, products, viewAllTo, bg, testid }) {
+  const trackRef = useRef(null);
+
   if (!products || products.length === 0) return null;
+
+  // Scroll the track by ~one viewport width; native swipe also works on touch.
+  const scrollByDir = (dir) => {
+    const el = trackRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: 'smooth' });
+  };
+
+  const arrowClass =
+    'w-9 h-9 flex items-center justify-center rounded-full border border-[#7A1F3D]/40 text-[#7A1F3D] hover:bg-[#7A1F3D] hover:text-white transition-colors';
+
   return (
     <section className={`py-12 md:py-16 ${bg}`} data-testid={testid}>
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -52,17 +65,38 @@ function ProductRow({ overline, title, products, viewAllTo, bg, testid }) {
               {title}
             </h2>
           </div>
-          <Link
-            to={viewAllTo}
-            className="shrink-0 inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.12em] text-[#7A1F3D] border-b border-[#7A1F3D]/40 pb-1 hover:border-[#7A1F3D] transition-colors"
-          >
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              to={viewAllTo}
+              className="hidden sm:inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.12em] text-[#7A1F3D] border-b border-[#7A1F3D]/40 pb-1 hover:border-[#7A1F3D] transition-colors"
+            >
+              View All <ArrowRight className="w-4 h-4" />
+            </Link>
+            <button type="button" onClick={() => scrollByDir(-1)} aria-label={`Scroll ${title} backward`} className={arrowClass} data-testid={`${testid}-prev`}>
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button type="button" onClick={() => scrollByDir(1)} aria-label={`Scroll ${title} forward`} className={arrowClass} data-testid={`${testid}-next`}>
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={trackRef}
+          className="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-proximity pb-2 -mx-6 px-6 md:mx-0 md:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {products.map((p) => (
+            <div key={p.product_id} className="shrink-0 snap-start w-[44vw] sm:w-[240px] lg:w-[224px]">
+              <ProductCard product={p} />
+            </div>
+          ))}
+        </div>
+
+        {/* On mobile the header "View All" is hidden to save space — show it here. */}
+        <div className="sm:hidden mt-6 text-center">
+          <Link to={viewAllTo} className="inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.12em] text-[#7A1F3D] border-b border-[#7A1F3D]/40 pb-1">
             View All <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 sm:gap-x-6 gap-y-8 sm:gap-y-10">
-          {products.map((p) => (
-            <ProductCard key={p.product_id} product={p} />
-          ))}
         </div>
       </div>
     </section>
@@ -106,9 +140,9 @@ export default function Homepage() {
   // Short curated rows (up to 5 each) instead of a long all-products grid.
   const visible = visibleProducts(products);
   const byNewest = (a, b) => ((b.created_at || '') > (a.created_at || '') ? 1 : -1);
-  const newArrivals = visible.filter(isNewArrival).sort(byNewest).slice(0, 5);
-  const bestSellers = visible.filter(isBestSeller).slice(0, 5);
-  const onSale = visible.filter((p) => p.mrp && p.mrp > p.price).slice(0, 5);
+  const newArrivals = visible.filter(isNewArrival).sort(byNewest).slice(0, 12);
+  const bestSellers = visible.filter(isBestSeller).slice(0, 12);
+  const onSale = visible.filter((p) => p.mrp && p.mrp > p.price).slice(0, 12);
 
   return (
     <div className="min-h-screen" data-testid="homepage">
