@@ -8,6 +8,8 @@ import { applySeo } from '../lib/seo';
 import { SHOP_CONTENT, faqJsonLd } from '../lib/shopContent';
 import { getCachedProducts, setCachedProducts } from '../lib/productCache';
 import { visibleProducts } from '../lib/stock';
+import { isNewArrival } from '../lib/newArrivals';
+import { isBestSeller } from '../lib/bestSellers';
 
 const CATEGORY_LABELS = { premium_heritage: 'Premium Heritage', oxidised: 'Oxidised' };
 
@@ -57,6 +59,10 @@ export default function ShopPage() {
   const category = searchParams.get('category') || 'all';
   const style = searchParams.get('style') || 'all';
   const search = (searchParams.get('search') || '').trim().toLowerCase();
+  // Curated collection views (from the homepage tiles).
+  const onSale = searchParams.get('sale');
+  const newIn = searchParams.get('new');
+  const bestSellers = searchParams.get('bestsellers');
 
   // Set one on-page filter (category or style) while keeping the other. Clears
   // the legacy nav "type" filter and any search so the taxonomies don't mix.
@@ -64,13 +70,16 @@ export default function ShopPage() {
     const next = new URLSearchParams(searchParams);
     next.delete('type');
     next.delete('search');
+    next.delete('sale');
+    next.delete('new');
+    next.delete('bestsellers');
     if (value === 'all') next.delete(key);
     else next.set(key, value);
     setSearchParams(next);
   };
 
   const clearAll = () => setSearchParams({});
-  const hasActiveFilters = category !== 'all' || style !== 'all' || type !== 'all';
+  const hasActiveFilters = category !== 'all' || style !== 'all' || type !== 'all' || !!onSale || !!newIn || !!bestSellers;
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -94,6 +103,10 @@ export default function ShopPage() {
   if (category !== 'all') filtered = filtered.filter((p) => p.category === category);
   if (style !== 'all') filtered = filtered.filter(styleMatch(style));
   if (type !== 'all') filtered = filtered.filter((p) => productGroup(p) === type);
+  // Curated collection views from the homepage tiles.
+  if (onSale) filtered = filtered.filter((p) => p.mrp && p.mrp > p.price);
+  if (newIn) filtered = filtered.filter(isNewArrival);
+  if (bestSellers) filtered = filtered.filter(isBestSeller);
 
   // Search: category words ("earrings", "necklace"…) filter by product group;
   // other words ("emerald", "moissanite"…) match the product name. This keeps
@@ -149,7 +162,10 @@ export default function ShopPage() {
     ...STYLES.filter((s) => visibleProducts(products).some(s.match)).map((s) => ({ value: s.key, label: s.label })),
   ];
 
-  const heading = style !== 'all' ? styleLabel(style)
+  const heading = onSale ? 'Up to 40% Off'
+    : newIn ? 'New Arrivals'
+    : bestSellers ? 'Best Sellers'
+    : style !== 'all' ? styleLabel(style)
     : category !== 'all' ? (CATEGORY_LABELS[category] || 'Statement Jewellery')
     : type !== 'all' ? groupLabel(type)
     : 'Statement Jewellery';
