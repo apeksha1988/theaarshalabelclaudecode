@@ -225,22 +225,22 @@ export default function Homepage() {
 
         {/* Fixed text overlay — top padding clears the fixed nav so the
             title never hides under it on shorter viewports. */}
-        <div className="relative z-10 h-full flex items-center justify-center pt-24 pb-20 sm:pb-24 pointer-events-none">
+        <div className="relative z-10 h-full flex items-end justify-center pt-24 pb-24 sm:pb-28 pointer-events-none">
           <div className="text-center max-w-3xl mx-auto px-6 text-white pointer-events-auto">
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.42em] text-[#E6C878] mb-5 sm:mb-6" data-testid="hero-eyebrow">
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.42em] text-[#E6C878] mb-4 sm:mb-5" data-testid="hero-eyebrow">
               Handcrafted Heritage Jewellery
             </p>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-light tracking-tight leading-[1.08] mb-6 [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]" data-testid="hero-title">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-light tracking-tight leading-[1.08] mb-5 [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]" data-testid="hero-title">
               Radiant.&nbsp;Timeless.&nbsp;<span className="italic text-[#F0D79A]">Elegance.</span>
             </h1>
             {/* Gold divider rule with a centre diamond */}
-            <div className="flex items-center justify-center gap-3 mb-6" aria-hidden="true">
+            <div className="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
               <span className="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent to-[#E6C878]/80" />
               <span className="w-1.5 h-1.5 rotate-45 bg-[#E6C878]" />
               <span className="h-px w-12 sm:w-16 bg-gradient-to-l from-transparent to-[#E6C878]/80" />
             </div>
-            <p className="text-base sm:text-lg font-light leading-relaxed text-white/90 mb-10 max-w-2xl mx-auto" data-testid="hero-subtitle">
-              Exquisite Kundan, Polki &amp; Moissanite jewellery, handcrafted for your forever moments.
+            <p className="text-base sm:text-lg font-light leading-relaxed text-white/90 mb-8 max-w-xl mx-auto" data-testid="hero-subtitle">
+              Kundan, Polki &amp; Moissanite, handcrafted for your forever moments.
             </p>
             <div className="flex justify-center">
               <Link
