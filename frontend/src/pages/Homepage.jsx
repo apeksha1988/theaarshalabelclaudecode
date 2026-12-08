@@ -2,10 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '../lib/api';
+import ProductCard from '../components/ProductCard';
 import UnboxingVideo from '../components/UnboxingVideo';
 import PromoBanner from '../components/PromoBanner';
 import { applySeo } from '../lib/seo';
-import { setCachedProducts } from '../lib/productCache';
+import { getCachedProducts, setCachedProducts } from '../lib/productCache';
+import { visibleProducts } from '../lib/stock';
+import { isNewArrival } from '../lib/newArrivals';
+import { isBestSeller } from '../lib/bestSellers';
 
 // Rotating worn-model images behind a fixed hero message — a royal, editorial
 // look that shows the jewellery styled on the model. Portrait shots are
@@ -21,18 +25,52 @@ const HERO_IMAGES = [
   { image: '/images/royal-pichwai-heritage-choker-set-model-4.webp', position: 'center 22%' },
 ];
 
-// The homepage is kept short and navigational: instead of listing every product,
-// these five tiles send shoppers straight to the collection they want. Each links
-// to a Shop filter (offer / curated view / product type).
-const SHOP_TILES = [
-  { label: 'Up to 40% Off', sub: 'Festive Sale', to: '/shop?sale=1', image: '/images/rangmahal-multicolour-heritage-choker-set-model-4.webp', position: 'center 22%' },
-  { label: 'New Arrivals', sub: 'Fresh In', to: '/shop?new=1', image: '/images/sabyasachi-inspired-royale-necklace-set-model-1.webp', position: 'center 20%' },
-  { label: 'Best Sellers', sub: 'Most Loved', to: '/shop?bestsellers=1', image: '/images/ruhani-ruby-peacock-heritage-necklace-set-model-4.webp', position: 'center 22%' },
-  { label: 'Earrings', sub: 'Jhumkas & Studs', to: '/shop?type=earrings', image: '/images/the-aarsha-s-royal-peacock-jhumka-earrings-model-1-thumb.webp', position: 'center 30%' },
-  { label: 'Bracelets & Bangles', sub: 'Kadas & Cuffs', to: '/shop?type=bracelet', image: '/images/emerald-bracelet-thumb.webp', position: 'center center' },
+// Circular "Shop by Category" row below the hero. Each links to a shop filter
+// (type / style / category) that has products.
+const CATEGORIES = [
+  { label: 'Necklace Sets', to: '/shop?type=necklace', image: '/images/zareen-emerald-heritage-necklace-set-model-4-thumb.webp' },
+  { label: 'Chokers', to: '/shop?style=choker', image: '/images/polki-choker-set-model-1-thumb.webp' },
+  { label: 'Earrings', to: '/shop?type=earrings', image: '/images/the-aarsha-s-royal-peacock-jhumka-earrings-model-1-thumb.webp' },
+  { label: 'Bangles & Bracelets', to: '/shop?type=bracelet', image: '/images/emerald-bracelet-thumb.webp' },
+  { label: 'Hathphool', to: '/shop?type=hathphool', image: '/images/hathphool-thumb.webp' },
+  { label: 'Bridal', to: '/shop?style=bridal', image: '/images/gulbahar-heritage-necklace-set-model-3-thumb.webp' },
+  { label: 'Premium Heritage', to: '/shop?category=premium_heritage', image: '/images/heritage-kundan-necklace-set-thumb.webp' },
+  { label: 'Oxidised', to: '/shop?category=oxidised', image: '/images/the-aarsha-s-gulnaar-oxidized-chandbali-earrings-model-1-thumb.webp' },
 ];
 
+// A short homepage product row: overline + title, a "View all" link, and up to
+// five product cards. Renders nothing when the collection is empty.
+function ProductRow({ overline, title, products, viewAllTo, bg, testid }) {
+  if (!products || products.length === 0) return null;
+  return (
+    <section className={`py-12 md:py-16 ${bg}`} data-testid={testid}>
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex items-end justify-between gap-4 mb-8 md:mb-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7A1F3D] mb-2">{overline}</p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-light tracking-tight text-[#1A1A1A]">
+              {title}
+            </h2>
+          </div>
+          <Link
+            to={viewAllTo}
+            className="shrink-0 inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.12em] text-[#7A1F3D] border-b border-[#7A1F3D]/40 pb-1 hover:border-[#7A1F3D] transition-colors"
+          >
+            View All <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+          {products.map((p) => (
+            <ProductCard key={p.product_id} product={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Homepage() {
+  const [products, setProducts] = useState(() => getCachedProducts() || []);
   const [slide, setSlide] = useState(0);
   // Only mount carousel images once they've been shown (plus the next one),
   // so the landing page loads just the first image instead of all five.
@@ -57,15 +95,20 @@ export default function Homepage() {
 
   const goTo = (i) => setSlide((i + HERO_IMAGES.length) % HERO_IMAGES.length);
 
-  // Warm the product cache in the background so the Shop page (where the tiles
-  // lead) renders instantly. The homepage itself no longer lists products.
   useEffect(() => {
     let cancelled = false;
     api.get('/products')
-      .then((res) => { if (!cancelled) setCachedProducts(res.data); })
+      .then((res) => { if (!cancelled) { setProducts(res.data); setCachedProducts(res.data); } })
       .catch((e) => console.error('Failed to fetch products:', e));
     return () => { cancelled = true; };
   }, []);
+
+  // Short curated rows (up to 5 each) instead of a long all-products grid.
+  const visible = visibleProducts(products);
+  const byNewest = (a, b) => ((b.created_at || '') > (a.created_at || '') ? 1 : -1);
+  const newArrivals = visible.filter(isNewArrival).sort(byNewest).slice(0, 5);
+  const bestSellers = visible.filter(isBestSeller).slice(0, 5);
+  const onSale = visible.filter((p) => p.mrp && p.mrp > p.price).slice(0, 5);
 
   return (
     <div className="min-h-screen" data-testid="homepage">
@@ -168,63 +211,81 @@ export default function Homepage() {
 
       <PromoBanner />
 
-      {/* Shop The Edit — a short, navigational set of tiles that take shoppers
-          straight to the collection they want, instead of a long product dump. */}
-      <section className="py-12 md:py-20 bg-[#FBF1F1]" data-testid="shop-tiles-section">
+      {/* Shop by Category — circular tiles that swipe horizontally on mobile */}
+      <section className="py-9 md:py-14 bg-[#FBF1F1]" data-testid="category-section">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="text-center mb-9 md:mb-12">
+          <div className="text-center mb-7 md:mb-9">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7A1F3D] mb-3">Explore</p>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-light tracking-tight text-[#1A1A1A]">
-              Shop The Edit
+              Shop by Category
             </h2>
           </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-            {SHOP_TILES.map((t, i) => (
+          <div className="flex gap-5 sm:gap-7 overflow-x-auto md:overflow-visible md:flex-wrap md:justify-center pb-2 -mx-6 px-6 md:mx-0 md:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {CATEGORIES.map((c) => (
               <Link
-                key={t.label}
-                to={t.to}
-                className={`group relative overflow-hidden bg-[#1A1A1A] ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`}
-                data-testid={`shop-tile-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}
+                key={c.label}
+                to={c.to}
+                className="group shrink-0 flex flex-col items-center w-[84px] sm:w-[104px]"
+                data-testid={`category-circle-${c.label.toLowerCase().replace(/[^a-z]+/g, '-')}`}
               >
-                <div className={i === 0 ? 'aspect-[16/10] lg:aspect-[3/4]' : 'aspect-[3/4]'}>
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-white ring-1 ring-[#EADBD0] shadow-sm transition-all duration-300 group-hover:ring-2 group-hover:ring-[#7A1F3D]">
                   <img
-                    src={t.image}
-                    alt={t.label}
+                    src={c.image}
+                    alt={c.label}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
-                    style={{ objectPosition: t.position }}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
-                {/* Legibility wash */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#E6C878] mb-1.5">{t.sub}</p>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base sm:text-lg font-serif font-light leading-tight [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]">
-                      {t.label}
-                    </h3>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-[#E6C878] transition-transform duration-300 group-hover:translate-x-1" />
-                  </div>
-                </div>
+                <span className="mt-3 text-xs sm:text-sm font-medium text-center text-[#1A1A1A] group-hover:text-[#7A1F3D] transition-colors leading-tight">
+                  {c.label}
+                </span>
               </Link>
             ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.15em] text-[#7A1F3D] border-b border-[#7A1F3D]/40 pb-1 hover:border-[#7A1F3D] transition-colors"
-              data-testid="view-all-link"
-            >
-              View All Jewellery <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
       </section>
 
+      {/* Short curated product rows (up to 5 each) — a quick taste of each
+          collection with a "View all" link, instead of listing every product. */}
+      <ProductRow
+        overline="Fresh In"
+        title="New Arrivals"
+        products={newArrivals}
+        viewAllTo="/shop?new=1"
+        bg="bg-[#FDFBF7]"
+        testid="home-new-arrivals"
+      />
+
+      <ProductRow
+        overline="Most Loved"
+        title="Best Sellers"
+        products={bestSellers}
+        viewAllTo="/shop?bestsellers=1"
+        bg="bg-white"
+        testid="home-best-sellers"
+      />
+
+      <ProductRow
+        overline="Festive Sale"
+        title="Up to 40% Off"
+        products={onSale}
+        viewAllTo="/shop?sale=1"
+        bg="bg-[#FBF1F1]"
+        testid="home-on-sale"
+      />
+
       {/* Real customer unboxing — a short trust signal to close the page. */}
       <UnboxingVideo />
+
+      <div className="py-14 text-center bg-white">
+        <Link
+          to="/shop"
+          className="inline-flex items-center gap-2 bg-[#7A1F3D] text-white px-8 py-4 text-sm tracking-[0.1em] uppercase hover:bg-[#5C172E] transition-all duration-300 ring-1 ring-[#E6C878]/40 hover:ring-[#E6C878]/80"
+          data-testid="home-view-all"
+        >
+          View All Jewellery <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
     </div>
   );
 }
