@@ -1643,5 +1643,24 @@
     "set_includes": "1 Pair of Marudhara Ivory Kundan Camel Hoop Earrings",
     "created_at": "2026-12-04T00:00:00.000000",
     "updated_at": "2026-12-04T00:00:00.000000"
+  },
+  {
+    "product_id": "prod_b95b08334333",
+    "name": "Rangrez – Multicolour Doublet Polki Necklace Set",
+    "description": "Rangrez is a regal multicolour doublet Polki necklace set finished in antique gold-tone Victorian styling. Rectangular panels bloom with multicoloured floral detailing, framed by sparkling Polki stones around a serene mint-green doublet centre, with turquoise-blue accents and a pearl-drop dori. Complete with matching drop earrings — a vibrant statement for festive and bridal celebrations.",
+    "price": 208000,
+    "currency": "INR",
+    "images": [
+      "/images/rangrez-multicolour-doublet-polki-necklace-set-model-1.webp",
+      "/images/rangrez-multicolour-doublet-polki-necklace-set.webp",
+      "/images/rangrez-multicolour-doublet-polki-necklace-set-photo2.webp",
+      "/images/rangrez-multicolour-doublet-polki-necklace-set-photo3.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Polki Necklace Set with Matching Drop Earrings",
+    "materials": "Brass Base Metal, Polki Stones, Multicolour Doublet Stones, Mint-Green Doublet Centre Stone, Turquoise-Blue Doublet Accents, Multicoloured Floral Decorative Panels, White Accent Stones, Antique Gold-Tone Victorian Finish, Pearl-Like Bead Dori",
+    "availability": "In Stock",
+    "set_includes": "Necklace + Earrings",
+    "created_at": "2026-12-10T12:09:01.343083"
   }
 ]
