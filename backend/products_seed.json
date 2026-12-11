@@ -1681,5 +1681,24 @@
     "availability": "In Stock",
     "set_includes": "Necklace + Earrings",
     "created_at": "2026-12-11T10:31:58.946941"
+  },
+  {
+    "product_id": "prod_7890680816c7",
+    "name": "Zareen – Emerald Doublet Victorian Polki Necklace Set",
+    "description": "Zareen is a statement emerald doublet Victorian Polki necklace set in an antique dual-tone finish. A rich emerald-green doublet centre sits within a sparkling double halo, surrounded by leaf-shaped Polki motifs paved with cubic zirconia, and finished with an adjustable ivory seed-pearl dori. Complete with matching emerald-drop earrings – an elegant, regal set for weddings and festive occasions.",
+    "price": 198000,
+    "currency": "INR",
+    "images": [
+      "/images/zareen-emerald-doublet-victorian-polki-necklace-set-model-1.webp",
+      "/images/zareen-emerald-doublet-victorian-polki-necklace-set.webp",
+      "/images/zareen-emerald-doublet-victorian-polki-necklace-set-photo2.webp",
+      "/images/zareen-emerald-doublet-victorian-polki-necklace-set-photo3.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Victorian Polki Necklace Set with Matching Drop Earrings",
+    "materials": "Brass Base Metal, Polki-Style White Stones, Emerald-Green Doublet Centre Stone, Emerald-Green Doublet Earring Stones, Cubic Zirconia / Crystal Accents, Antique Dual-Tone Victorian Finish, Bezel & Halo Stone Settings, Ivory Pearl-Like Bead Dori",
+    "availability": "In Stock",
+    "set_includes": "Necklace + Earrings",
+    "created_at": "2026-12-11T10:48:34.480564"
   }
 ]
