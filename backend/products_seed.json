@@ -1662,5 +1662,24 @@
     "availability": "In Stock",
     "set_includes": "Necklace + Earrings",
     "created_at": "2026-12-10T12:09:01.343083"
+  },
+  {
+    "product_id": "prod_88b8118a4091",
+    "name": "Ruhani – Ruby & Emerald Doublet Polki Necklace Set",
+    "description": "Ruhani is a regal ruby & emerald doublet Polki necklace set in a warm gold-tone finish. A ruby-red doublet centre sits framed by bright Polki-style white stones, flanked by emerald-green leaf-shaped doublets and finished with an adjustable ivory seed-pearl dori for a perfect fit. Complete with a matching pair of statement stud earrings – a rich, festive-ready set for weddings and celebrations.",
+    "price": 192000,
+    "currency": "INR",
+    "images": [
+      "/images/ruhani-ruby-emerald-doublet-polki-necklace-set-model-1.webp",
+      "/images/ruhani-ruby-emerald-doublet-polki-necklace-set.webp",
+      "/images/ruhani-ruby-emerald-doublet-polki-necklace-set-photo2.webp",
+      "/images/ruhani-ruby-emerald-doublet-polki-necklace-set-photo3.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Polki Necklace Set with Matching Stud Earrings",
+    "materials": "Brass Base Metal, Polki-Style White Stones, Ruby-Red Doublet Centre Stone, Emerald-Green Doublet Leaf Stones, CZ / Crystal Accent Stones, Gold-Tone Finish, Ivory Seed-Pearl Dori",
+    "availability": "In Stock",
+    "set_includes": "Necklace + Earrings",
+    "created_at": "2026-12-11T10:31:58.946941"
   }
 ]
