@@ -1700,5 +1700,24 @@
     "availability": "In Stock",
     "set_includes": "Necklace + Earrings",
     "created_at": "2026-12-11T10:48:34.480564"
+  },
+  {
+    "product_id": "prod_c8888888a568",
+    "name": "Noor Mahal – Emerald & Ruby Victorian Polki Choker Set",
+    "description": "Noor Mahal is a grand emerald & ruby Victorian Polki choker set in an antique gold-tone finish. An emerald-green doublet centre framed by ruby-pink stones anchors a broad choker paved with Polki-style white stones and cubic zirconia, finished with a fringe of carved emerald-green beads and ivory pearls on an adjustable dori. Complete with matching statement chandbali drop earrings – a majestic bridal-worthy set for weddings and grand celebrations.",
+    "price": 364000,
+    "currency": "INR",
+    "images": [
+      "/images/noor-mahal-emerald-ruby-victorian-polki-choker-set-model-1.webp",
+      "/images/noor-mahal-emerald-ruby-victorian-polki-choker-set.webp",
+      "/images/noor-mahal-emerald-ruby-victorian-polki-choker-set-photo2.webp",
+      "/images/noor-mahal-emerald-ruby-victorian-polki-choker-set-photo3.webp"
+    ],
+    "category": "premium_heritage",
+    "product_type": "Victorian Polki Choker Set with Matching Drop Earrings",
+    "materials": "Brass Base Metal, Polki-Style White Stones, Emerald-Green Doublet Centre Stones, Ruby-Pink Doublet Decorative Stones, Carved Emerald-Green Oval Beads, Cubic Zirconia / Crystal Accents, Ivory Imitation Pearls, Antique Gold-Tone Victorian Finish, Bezel & Halo Stone Settings, Adjustable Dori",
+    "availability": "In Stock",
+    "set_includes": "Choker + Earrings",
+    "created_at": "2026-12-11T11:09:48.379680"
   }
 ]
