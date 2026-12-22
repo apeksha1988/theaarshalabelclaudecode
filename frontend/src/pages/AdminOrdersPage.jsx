@@ -1,11 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../lib/api';
-import { Package, Download, Plus } from 'lucide-react';
+import { Package, Download, Plus, MessageCircle } from 'lucide-react';
 
 const csvEscape = (v) => {
   const s = String(v ?? '');
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+// Build a click-to-chat WhatsApp link with a friendly, pre-filled follow-up for
+// a customer who reached checkout but didn't pay. The owner reviews & sends it
+// manually — nothing is sent automatically.
+const abandonedWaLink = (order) => {
+  const a = order.shipping_address || {};
+  const digits = String(a.phone || '').replace(/\D/g, '');
+  if (!digits) return null;
+  const phone = digits.length === 10 ? `91${digits}` : digits; // India default
+  const firstName = (a.name || '').trim().split(/\s+/)[0] || 'there';
+  const item = (order.items || [])[0]?.name || 'our jewellery';
+  const msg =
+    `Hi ${firstName}! 💛 This is The Aarsha Label. We noticed you were interested in ` +
+    `${item} but didn't finish your order. We'd love to help — we also offer Cash on ` +
+    `Delivery and free shipping across India. Shall we place it for you?\n\n` +
+    `www.theaarshalabel.com`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 };
 
 const FULFILLMENT_OPTIONS = [
@@ -30,6 +48,16 @@ export default function AdminOrdersPage() {
   }, []);
 
   const paidOrders = orders.filter((o) => o.status === 'paid' || o.status === 'cod_confirmed');
+
+  // Abandoned checkouts: an online order was created but never paid. Show recent
+  // ones (last 30 days) so the owner can follow up — these are recoverable sales.
+  const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
+  const abandonedOrders = orders
+    .filter((o) => o.status === 'pending_payment')
+    .filter((o) => {
+      const t = Date.parse(o.created_at || '');
+      return Number.isNaN(t) ? true : Date.now() - t <= THIRTY_DAYS;
+    });
 
   const downloadCsv = () => {
     const cols = ['order_id', 'date', 'payment', 'customer_name', 'phone', 'email', 'address_line1', 'address_line2', 'city', 'state', 'postal_code', 'country', 'items', 'coupon', 'amount_inr', 'fulfillment_status'];
@@ -100,7 +128,72 @@ export default function AdminOrdersPage() {
             ))}
           </div>
         )}
+
+        {abandonedOrders.length > 0 && (
+          <div className="mt-14" data-testid="abandoned-section">
+            <div className="flex items-center gap-3 mb-2">
+              <h2 className="text-2xl font-serif font-light text-[#1A1A1A]">
+                Abandoned checkouts
+              </h2>
+              <span className="text-xs font-semibold uppercase tracking-wide bg-[#C0672A] text-white px-2 py-0.5 rounded">
+                {abandonedOrders.length} · not paid
+              </span>
+            </div>
+            <p className="text-sm text-[#666666] mb-5 max-w-2xl">
+              These shoppers reached checkout in the last 30 days but didn’t complete payment —
+              no money was taken. Reach out on WhatsApp and offer Cash on Delivery to recover the sale.
+            </p>
+            <div className="space-y-4">
+              {abandonedOrders.map((order) => (
+                <AbandonedCard key={order.order_id} order={order} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+    </div>
+  );
+}
+
+function AbandonedCard({ order }) {
+  const addr = order.shipping_address || {};
+  const wa = abandonedWaLink(order);
+  return (
+    <div className="bg-white border border-[#E0D6C4] p-5" data-testid={`abandoned-order-${order.order_id}`}>
+      <div className="flex flex-wrap justify-between gap-2 mb-2">
+        <div>
+          <p className="text-sm uppercase tracking-wide text-[#999999]">
+            {(order.created_at || '').slice(0, 10)} · not paid
+          </p>
+          {addr.name && (
+            <p className="text-sm text-[#1A1A1A] mt-1 font-medium">{addr.name}</p>
+          )}
+          <p className="text-xs text-[#666666] mt-0.5">
+            {[addr.city, addr.state].filter(Boolean).join(', ')}
+            {addr.phone ? ` · ${addr.phone}` : ''}
+          </p>
+          {order.email && <p className="text-xs text-[#666666]">{order.email}</p>}
+        </div>
+        <p className="text-base font-medium text-[#999999]">₹{((order.total || 0) / 100).toLocaleString('en-IN')}</p>
+      </div>
+      <div className="text-sm text-[#666666] mb-4">
+        {(order.items || []).map((it, i) => (
+          <span key={i}>{it.name}{it.size ? ` (Size ${it.size})` : ''} × {it.quantity}{i < (order.items.length - 1) ? ', ' : ''}</span>
+        ))}
+      </div>
+      {wa ? (
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 bg-[#25D366] text-white text-sm px-4 py-2 hover:bg-[#1da851] transition-colors"
+          data-testid="abandoned-whatsapp"
+        >
+          <MessageCircle className="w-4 h-4" /> Follow up on WhatsApp
+        </a>
+      ) : (
+        <p className="text-xs text-[#999999]">No phone number on this order.</p>
+      )}
     </div>
   );
 }
