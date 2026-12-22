@@ -216,41 +216,10 @@ export default function ProductDetailPage() {
               <Truck className="w-4 h-4" strokeWidth={1.75} /> Free Delivery across India
             </p>
             
-            <p className="text-base font-light leading-relaxed text-[#1A1A1A] mb-8" data-testid="product-description">
-              {product.description}
-            </p>
-
-            {/* Product Details */}
-            <div className="bg-[#F5F0E6] p-6 mb-8">
-              <h3 className="text-lg font-serif font-medium text-[#1A1A1A] mb-4">Product Details</h3>
-              <div className="space-y-3 text-sm">
-                {product.set_includes && (
-                  <div className="flex">
-                    <span className="text-[#666666] w-32">Set Includes:</span>
-                    <span className="text-[#1A1A1A] flex-1">{product.set_includes}</span>
-                  </div>
-                )}
-                {product.materials && (
-                  <div className="flex">
-                    <span className="text-[#666666] w-32">Materials:</span>
-                    <span className="text-[#1A1A1A] flex-1">{product.materials}</span>
-                  </div>
-                )}
-                {(product.availability || soldOut) && (
-                  <div className="flex items-center">
-                    <span className="text-[#666666] w-32">Availability:</span>
-                    <span className={`flex-1 flex items-center gap-2 ${soldOut ? 'text-[#B23A48]' : 'text-[#388E3C]'}`}>
-                      <Package className="w-4 h-4" /> {soldOut ? 'Out of Stock' : product.availability}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-
             {soldOut ? (
               <SoldOutNotify product={product} />
             ) : hasPrice ? (
-              <div className="space-y-6">
+              <div className="space-y-6 mb-8">
                 {sizes.length > 0 && (
                   <div data-testid="size-selector">
                     <label className="block text-sm uppercase tracking-wide text-[#666666] mb-2">
@@ -341,13 +310,44 @@ export default function ProductDetailPage() {
                 <p className="text-xs text-center text-[#666666]">Prefer not to pay online? Order via WhatsApp and pay as you like.</p>
               </div>
             ) : (
-              <div className="p-6 bg-[#F5F0E6] border border-[#EAE5D9]" data-testid="enquire-message">
+              <div className="p-6 bg-[#F5F0E6] border border-[#EAE5D9] mb-8" data-testid="enquire-message">
                 <p className="text-[#1A1A1A] font-serif text-lg">Price on Request</p>
                 <p className="text-sm text-[#666666] mt-1">
                   This piece is available to order on enquiry. Please contact us for pricing and availability.
                 </p>
               </div>
             )}
+
+            <p className="text-base font-light leading-relaxed text-[#1A1A1A] mb-8" data-testid="product-description">
+              {product.description}
+            </p>
+
+            {/* Product Details */}
+            <div className="bg-[#F5F0E6] p-6 mb-8">
+              <h3 className="text-lg font-serif font-medium text-[#1A1A1A] mb-4">Product Details</h3>
+              <div className="space-y-3 text-sm">
+                {product.set_includes && (
+                  <div className="flex">
+                    <span className="text-[#666666] w-32">Set Includes:</span>
+                    <span className="text-[#1A1A1A] flex-1">{product.set_includes}</span>
+                  </div>
+                )}
+                {product.materials && (
+                  <div className="flex">
+                    <span className="text-[#666666] w-32">Materials:</span>
+                    <span className="text-[#1A1A1A] flex-1">{product.materials}</span>
+                  </div>
+                )}
+                {(product.availability || soldOut) && (
+                  <div className="flex items-center">
+                    <span className="text-[#666666] w-32">Availability:</span>
+                    <span className={`flex-1 flex items-center gap-2 ${soldOut ? 'text-[#B23A48]' : 'text-[#388E3C]'}`}>
+                      <Package className="w-4 h-4" /> {soldOut ? 'Out of Stock' : product.availability}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
 
             {/* Trust Badges */}
             <div className="mt-8 pt-8 border-t border-[#EAE5D9]">
